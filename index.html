@@ -937,6 +937,20 @@
   var smsBtn = document.getElementById("sms-btn");
   var waitlistNote = document.getElementById("waitlist-note");
 
+  /* Booking date can't be in the past — earliest selectable date is today
+     (visitor's local date), so the picker only offers the current year and up. */
+  function todayLocal(){
+    var now = new Date();
+    var m = String(now.getMonth() + 1).padStart(2, "0");
+    var d = String(now.getDate()).padStart(2, "0");
+    return now.getFullYear() + "-" + m + "-" + d;
+  }
+  bfDate.min = todayLocal();
+  bfDate.addEventListener("focus", function(){ bfDate.min = todayLocal(); });
+  bfDate.addEventListener("change", function(){
+    if (bfDate.value && bfDate.value < bfDate.min) bfDate.value = "";
+  });
+
   var SERVICE_LABELS = {
     walk20: "Dog walk — 20 min ($14)",
     walk30: "Dog walk — 30 min ($18)",
