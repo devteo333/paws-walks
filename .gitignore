@@ -1,0 +1,11 @@
+# Never commit private or client data to this repo.
+# Website files only. Client records and profits live in the private spreadsheet.
+*.xlsx
+*.xls
+*.csv
+*.env
+*.pem
+*.key
+*password*
+*secret*
+.DS_Store
